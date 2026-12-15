@@ -39,6 +39,15 @@ Copy `.env.example` to `.env` only when needed. Keep `LLM_PROVIDER=mock` unless 
 authorized Gemini key and model have been configured. Never commit `.env`, credentials,
 runtime databases or evaluation logs.
 
+## Live release
+
+The current public preview is deployed at
+`https://magicpin-vera-ai-agy7.onrender.com` with Swagger UI at
+`https://magicpin-vera-ai-agy7.onrender.com/docs`. The free Render service uses
+ephemeral SQLite storage and is currently configured with `LLM_PROVIDER=mock`.
+Switching to Gemini requires entering a newly rotated `LLM_API_KEY` directly in
+Render; never commit or paste credentials into the repository or chat.
+
 ## Submission
 
 The canonical offline artifact is `submission.jsonl`; it contains exactly one record for
@@ -48,6 +57,7 @@ each of the 30 official expanded test pairs and is validated with:
 .venv\Scripts\python.exe scripts\validate_submission.py submission.jsonl
 ```
 
-Known limitations: this workspace currently lacks Python 3.11.9, an authorized Gemini
-key, and a connected GitHub repository, so live-provider, public-deployment and hosted
-latency gates must be completed manually when those credentials are available.
+Known release gates: the local workspace uses Python 3.14.7 because Python 3.11.9 is
+not installed; the public service remains in mock mode until the previously exposed
+Gemini key is revoked and replaced; and the official judge simulator needs its own
+LLM credential. GitHub publication and public API smoke verification are complete.

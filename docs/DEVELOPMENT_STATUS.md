@@ -1,24 +1,25 @@
 # Development status
 
-The Vera implementation is complete through Milestones 4–6 release preparation:
-four-context ingestion, SQLite persistence, grounded deterministic/Gemini-provider
-composition, ranked trigger decisions, consent and expiry filtering, recipient
-suppression, persistent conversation state, intent and auto-reply handling,
-allowlisted internal tools, canonical submission generation and container deployment.
+Vera is implementation-complete through the current challenge release: four-context
+ingestion, SQLite persistence, grounded deterministic/Gemini composition, ranked
+triggers, expiry and consent filtering, recipient suppression, persistent conversation
+state, intent and auto-reply handling, allowlisted tools, canonical submission
+generation and Docker deployment.
 
-The release is pushed to
-`https://github.com/Akhilesh6007/magicpin-ai-challenge` and deployed as the live
-Render service `magicpin-vera-ai` at
-`https://magicpin-vera-ai-agy7.onrender.com`. Public smoke verification passed for
-health, metadata, context ingestion, tick composition, reply handling and duplicate
-suppression.
+Release commit `b178eab66a0d72505a4f0675fcfe890ea8e7c7dc` is pushed to
+`https://github.com/Akhilesh6007/magicpin-ai-challenge`. The live Render service is
+`https://magicpin-vera-ai-agy7.onrender.com`; public regression passed health,
+metadata, context versioning, dynamic context, consent, tick suppression, reply
+persistence and opt-out suppression.
 
-Verification remains green: 25 tests passed; Ruff, syntax compilation, `pip check`,
-dataset validation, secret scanning, organizer hashes and canonical submission
-validation passed. `submission.jsonl` contains all 30 official test IDs exactly once.
+Current QA evidence: 25 tests passed; Ruff, compilation, `pip check`, fresh
+`pip-audit` (no known vulnerabilities), dataset validation, secret scan, organizer
+SHA-256 verification and 30/30 canonical submission validation passed. The existing
+submission was preserved after a deterministic candidate matched its SHA-256.
 
-A real local Gemini generation was verified with `gemini-3.5-flash-lite`. The Render
-service is intentionally in mock mode because the local key was exposed during
-deployment preparation and must be revoked/rotated. After rotation, enter the new
-key directly in Render, switch `LLM_PROVIDER=gemini`, redeploy, and run the official
-simulator. No official simulator score is claimed yet.
+Production Gemini is intentionally not enabled: Render has no `LLM_API_KEY`, and the
+previous local key must be revoked before a replacement is entered. A real local
+Gemini generation was verified earlier, but no production Gemini claim is made.
+The official judge simulator exited with `LLM_API_KEY is not set!`, so no score is
+reported. Public metadata also has blank team identity fields because no authoritative
+team details were supplied.

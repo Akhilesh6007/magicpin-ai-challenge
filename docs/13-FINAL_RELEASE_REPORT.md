@@ -2,64 +2,84 @@
 
 ## Verdict
 
-**CONDITIONALLY PASSED.** The implementation is pushed to GitHub, the free Render
-service is live, the public contract flow passes, and a real Gemini generation was
-verified locally. Render is intentionally running in mock mode until the previously
-used Gemini key is revoked and a newly rotated key is entered directly in Render.
+**CONDITIONALLY PASSED — submission-ready with explicit external gates outstanding.**
+The repository is pushed, the Render service is live, public regression is green, and
+the existing canonical artifact is valid. Production Gemini and official judge scores
+are not claimed because Render has no API key configured and the judge simulator has
+no credential.
 
-## Verified release
+## Release identity
 
 - Workspace: `C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge`
 - GitHub: `https://github.com/Akhilesh6007/magicpin-ai-challenge`
-- Deployment source commit: `1310c1c825a23bdab76c78ae636448a0944ce609`
-- Runtime image: `python:3.11-slim` in `Dockerfile`; local `.venv-check` is Python
-  3.14.7 because the requested 3.11.9 interpreter is not installed.
-- Dataset: 5 categories, 50 merchants, 200 customers, 100 triggers and 30 canonical
-  pairs; identifiers, references, ownership and required values validated with no
-  anomalies.
-- Canonical artifact: root `submission.jsonl`, exactly 30 unique official records.
-- Organizer integrity: all 16 restored organizer files remain byte-for-byte unchanged.
+- Final commit: `b178eab66a0d72505a4f0675fcfe890ea8e7c7dc` (local equals `origin/main`)
+- Runtime image: `python:3.11-slim`; local verification interpreter is Python 3.14.7
+  because Python 3.11.9 is not installed.
+- Team metadata: public `/v1/metadata` currently returns blank team/contact/submission
+  fields. No team identity was supplied, so these fields were not guessed or changed.
 
-## Provider evidence
+## Security acceptance
 
-- A real Gemini call succeeded locally using model `gemini-3.5-flash-lite`; the model
-  advertised `generateContent`, returned structured JSON, and completed in about
-  826.6 ms. `ComposerService.compose_with_provider` also produced a grounded
-  synthetic response in about 803.2 ms.
-- The local key was accidentally exposed during deployment preparation and must be
-  revoked/rotated. It was not transmitted to Render. Do not reuse it.
-- The public Render service has `LLM_PROVIDER=mock` and no API key. Public metadata
-  therefore reports the configured Gemini model but no live-provider claim is made.
+- Git-tracked credential scan: no actual credential hits. The only `LLM_API_KEY` text
+  in history is the organizer simulator's empty placeholder assignment.
+- `.gitignore` and `.dockerignore` exclude `.env`, virtual environments, databases,
+  logs, caches and runtime artifacts; `.env.example` is the only tracked environment
+  template.
+- Render environment inventory contains no `LLM_API_KEY` variable. This verifies that
+  no replacement key is configured there; credential revocation itself cannot be
+  verified from this workspace and remains a user-controlled gate.
+- Organizer integrity: 16/16 SHA-256 hashes match the before/final manifests and the
+  source files remain unchanged.
 
-## Public deployment
+## Production and public verification
 
-- Service: `magicpin-vera-ai` (Render free plan, Oregon, one instance)
-- URL: `https://magicpin-vera-ai-agy7.onrender.com`
-- Deployment: **live** (`dep-dcgibaon74is73et5hc0`), auto-deploy enabled from `main`.
-- Public checks on 2026-12-15: `/v1/healthz` 200 (`1125 ms`, ready false until
-  context is loaded), `/v1/metadata` 200 (`390 ms`), three `/v1/context` pushes
-  accepted, `/v1/tick` produced one grounded action (`415 ms`), `/v1/reply` returned
-  the safe END action, and a duplicate tick returned zero actions. Health then showed
-  one category, one merchant and one trigger loaded.
-- Render free storage is ephemeral; SQLite state is suitable for a single-instance
-  judging session but is not durable across replacement/restart.
+- Render service `magicpin-vera-ai` is live at
+  `https://magicpin-vera-ai-agy7.onrender.com` (free plan, one Oregon instance).
+- Health and metadata returned HTTP 200. Latest health probe: `873 ms`, status `ok`,
+  phase 7. Metadata reports model `gemini-3.5-flash-lite`, but the service is still
+  configured with `LLM_PROVIDER=mock` and no API key.
+- Isolated public regression used unique synthetic IDs and completed within 30 seconds:
+  - context create/update: 200; stale version: **409**;
+  - merchant update was reflected in the composed body;
+  - consent disabled: zero actions; consent enabled: one customer action;
+  - tick composition: 200; duplicate tick: zero actions;
+  - reply: valid `SEND`; duplicate reply: safe `END`;
+  - explicit opt-out: `END`; subsequent recipient outreach: zero actions.
+- Render deployment logs were queried; the log service returned `503 log retrieval is
+  currently unavailable`, so no credential-bearing logs were accessed.
+- Free Render storage is ephemeral; SQLite state is appropriate for a single-instance
+  judge session but is not durable across replacement/restart.
 
-## Test evidence
+## Gemini and submission evidence
+
+- A real local Gemini call previously succeeded with `gemini-3.5-flash-lite` and
+  structured grounded output (~826.6 ms; composer call ~803.2 ms). That old key was
+  exposed during preparation and must not be reused.
+- The canonical `submission.jsonl` was preserved. A fresh deterministic candidate
+  generated from the expanded dataset matched its SHA-256 and passed validation:
+  **30/30 unique canonical records**. No live-Gemini replacement was attempted while
+  the replacement credential is absent.
+
+## QA and security checks
 
 - Pytest: **25 passed**, two upstream deprecation warnings.
-- Ruff, Python compilation, `pip check`, secret-pattern scan and organizer hash
-  verification: passed.
-- Dependency audit manifest: zero reported vulnerabilities; fresh network audit was
-  unavailable in the sandbox.
-- Official submission validation: 30/30 canonical records valid and unique.
-- Official judge simulator: not run; no simulator credentials or score were provided.
+- Ruff, Python compilation, `pip check`, secret scan, dataset validation and organizer
+  hash verification: passed.
+- Fresh network `pip-audit -l`: **No known vulnerabilities found**.
+- Dataset counts: 5 categories, 50 merchants, 200 customers, 100 triggers and 30 pairs;
+  identifiers and relationships valid with no anomalies.
+- Judge simulator was invoked safely and exited with `LLM_API_KEY is not set!`; no
+  score or penalty is reported. The organizer simulator was not modified.
 
-## Remaining blockers and handoff
+## Final handoff gates
 
-1. Revoke the exposed Gemini key in Google AI Studio.
-2. In Render, set `LLM_PROVIDER=gemini` and `LLM_API_KEY` to the newly rotated key,
-   then redeploy. Never commit or paste the key into chat.
-3. Run the official simulator against the public URL and record its score.
+1. Revoke the exposed Gemini key in Google AI Studio and confirm revocation externally.
+2. Enter a newly rotated key directly in Render, set `LLM_PROVIDER=gemini`, redeploy,
+   and verify provider execution with synthetic data.
+3. Supply accurate team metadata (`TEAM_NAME`, `TEAM_MEMBERS`, `CONTACT_EMAIL`, and
+   `SUBMITTED_AT`) if required by the challenge brief.
+4. Configure the judge simulator credential outside source control, run it against the
+   public URL, and record its actual scores and penalties.
 
-The repository, container configuration and public preview are ready for combined
-Phases 2–4 after the secret rotation gate is closed.
+Until those gates are closed, the honest verdict remains **CONDITIONALLY PASSED**, not
+fully passed.
