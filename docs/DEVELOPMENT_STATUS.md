@@ -6,7 +6,7 @@ triggers, expiry and consent filtering, recipient suppression, persistent conver
 state, intent and auto-reply handling, allowlisted tools, canonical submission
 generation and Docker deployment.
 
-Release commit `b178eab66a0d72505a4f0675fcfe890ea8e7c7dc` is pushed to
+Release commit `221807a` is pushed to
 `https://github.com/Akhilesh6007/magicpin-ai-challenge`. The live Render service is
 `https://magicpin-vera-ai-agy7.onrender.com`; public regression passed health,
 metadata, context versioning, dynamic context, consent, tick suppression, reply
