@@ -12,7 +12,7 @@ The current release tip is pushed to
 `https://magicpin-vera-ai-agy7.onrender.com`; public regression passed health,
 metadata, context versioning, dynamic context, consent, tick suppression, reply
 persistence and opt-out suppression. The existing Vercel project now serves the
-frontend at `https://magicpin-ai-task.vercel.app`; its API/docs rewrites
+frontend at `https://magicpin-ai-challenge-ak6007.vercel.app`; its API/docs rewrites
 continue to target Render.
 
 Current QA evidence: 25 tests passed; Ruff, compilation, `pip check`, fresh
