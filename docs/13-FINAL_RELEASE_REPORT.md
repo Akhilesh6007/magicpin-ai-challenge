@@ -35,6 +35,9 @@ no credential.
 
 - Vercel project: existing `ak6007/magicpin-ai-challenge`; no duplicate project was
   created. Production gateway: `https://magicpin-ai-challenge-henna.vercel.app`.
+- Frontend source: `frontend/` React 18 + Vite + TypeScript + Tailwind CSS + Lucide;
+  pages include Overview, Merchants, Customers, AI Playground and Conversation
+  Simulator. `npm run lint` and `npm run build` both pass.
 - Vercel is a static rewrite gateway only. `vercel.json` forwards all paths to Render,
   and `no-store` headers cover `/v1/*`, `/docs`, and `/openapi.json`. No SQLite or
   FastAPI runtime is deployed on Vercel. Vercel Authentication was disabled for this

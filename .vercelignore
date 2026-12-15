@@ -19,3 +19,5 @@ dataset/expanded
 .audit-cache
 tests
 docs
+frontend/node_modules
+frontend/dist

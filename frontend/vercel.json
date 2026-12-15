@@ -1,0 +1,42 @@
+{
+  "rewrites": [
+    {
+      "source": "/v1/(.*)",
+      "destination": "https://magicpin-vera-ai-agy7.onrender.com/v1/$1"
+    },
+    {
+      "source": "/docs",
+      "destination": "https://magicpin-vera-ai-agy7.onrender.com/docs"
+    },
+    {
+      "source": "/docs/(.*)",
+      "destination": "https://magicpin-vera-ai-agy7.onrender.com/docs/$1"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "https://magicpin-vera-ai-agy7.onrender.com/openapi.json"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/v1/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+    },
+    {
+      "source": "/docs",
+      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+    },
+    {
+      "source": "/docs/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+    },
+    {
+      "source": "/openapi.json",
+      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+    }
+  ]
+}

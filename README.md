@@ -50,6 +50,12 @@ SQLite storage and is currently configured with `LLM_PROVIDER=mock`.
 Switching to Gemini requires entering a newly rotated `LLM_API_KEY` directly in
 Render; never commit or paste credentials into the repository or chat.
 
+The responsive React/Vite dashboard lives in `frontend/` and includes Overview,
+Merchants, Customers, AI Playground and Conversation Simulator views. The playground
+and simulator call the real same-origin `/v1/context`, `/v1/tick` and `/v1/reply`
+routes with isolated synthetic IDs; they do not generate fake responses or send real
+merchant outreach.
+
 ## Submission
 
 The canonical offline artifact is `submission.jsonl`; it contains exactly one record for

@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0b1736; background: #f7f8fc; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select, textarea { font: inherit; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+
+@layer components {
+  .brand-mark { @apply flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-200; }
+  .icon-button { @apply inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-indigo-200 hover:text-indigo-600; }
+  .nav-item { @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-800; }
+  .nav-active { @apply bg-indigo-50 font-semibold text-indigo-700; }
+  .button-primary { @apply inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700; }
+  .button-secondary { @apply inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:border-indigo-200 hover:text-indigo-600; }
+  .button-dark-secondary { @apply inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/15; }
+  .card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6; }
+  .metric-card { @apply flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft; }
+  .metric-icon { @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl; }
+  .tone-indigo { @apply bg-indigo-50 text-indigo-600; } .tone-violet { @apply bg-violet-50 text-violet-600; } .tone-emerald { @apply bg-emerald-50 text-emerald-600; } .tone-amber { @apply bg-amber-50 text-amber-600; }
+  .hero-panel { @apply relative isolate min-h-[350px] overflow-hidden rounded-[28px] bg-[#0b1736] p-7 shadow-2xl shadow-slate-300/30 sm:p-10; }
+  .hero-panel:before { content: ''; @apply absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-indigo-500/15 blur-3xl; }
+  .hero-panel:after { content: ''; @apply absolute -bottom-36 left-1/3 -z-10 h-96 w-96 rounded-full bg-violet-500/10 blur-3xl; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-indigo-400/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-indigo-200; }
+  .eyebrow-light { @apply text-[10px] font-bold uppercase tracking-[.18em] text-indigo-500; }
+  .pulse-dot, .status-dot { @apply inline-block h-1.5 w-1.5 rounded-full; } .pulse-dot { @apply bg-indigo-300 shadow-[0_0_0_4px_rgba(165,180,252,.12)]; }
+  .section-heading { @apply flex items-start justify-between gap-3; } .section-heading h3 { @apply mt-1 text-base font-bold tracking-tight text-ink; }
+  .soft-badge { @apply inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold text-slate-500; }
+  .context-row { @apply flex items-center gap-3 rounded-xl border border-slate-100 p-3 transition hover:border-indigo-100 hover:bg-indigo-50/30; }
+  .context-icon { @apply flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold; }
+  .flow-row { @apply flex gap-3; } .flow-number { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-[10px] font-bold text-indigo-600; }
+  .feature-icon { @apply flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600; }
+  .avatar { @apply flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-[10px] font-bold text-indigo-700; } .avatar-lg { @apply h-11 w-11 text-xs; } .avatar-sm { @apply h-8 w-8; } .avatar-xs { @apply h-5 w-5 text-[8px]; }
+  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-300 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100; }
+  .message-preview { @apply rounded-2xl border border-indigo-100 bg-indigo-50/50 p-5; }
+  .empty-icon { @apply flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-500; }
+  .mini-stat { @apply rounded-xl bg-slate-50 p-3; } .mini-stat span { @apply block text-[10px] font-medium uppercase tracking-wider text-slate-400; } .mini-stat strong { @apply mt-1 block text-xs text-slate-700; }
+  .decision { @apply rounded-2xl p-5; } .decision-send { @apply bg-emerald-50 text-emerald-900; } .decision-wait { @apply bg-amber-50 text-amber-900; } .decision-end { @apply bg-slate-100 text-slate-700; } .decision-icon { @apply flex h-9 w-9 items-center justify-center rounded-xl bg-white/70; }
+}
+.hero-orbit { position: absolute; right: 8%; top: 50%; width: 270px; height: 270px; transform: translateY(-50%); display: none; }
+@media (min-width: 900px) { .hero-orbit { display: block; } }
+.orbit-ring { position: absolute; inset: 0; border: 1px solid rgba(165, 180, 252, .2); border-radius: 50%; transform: rotate(22deg) skewX(-8deg); }
+.ring-two { inset: 28px; transform: rotate(-35deg) skewX(8deg); border-color: rgba(129, 140, 248, .35); }
+.orbit-core { position: absolute; left: 50%; top: 50%; display: flex; width: 82px; height: 82px; transform: translate(-50%, -50%); align-items: center; justify-content: center; border-radius: 26px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; box-shadow: 0 20px 45px rgba(99,102,241,.35); }
+.orbit-chip { position: absolute; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; background: rgba(255,255,255,.08); padding: 7px 10px; color: #c7d2fe; font-size: 10px; font-weight: 700; backdrop-filter: blur(8px); }
+.chip-one { top: 18px; right: 8px; } .chip-two { bottom: 18px; left: 2px; }
+.spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
