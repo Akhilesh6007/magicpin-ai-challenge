@@ -2,57 +2,64 @@
 
 ## Verdict
 
-**CONDITIONALLY PASSED.** The local application, contracts, replay behavior and
-canonical submission are release-ready. Live-provider, public-hosting and official
-simulator gates remain blocked by missing credentials/repository access.
+**CONDITIONALLY PASSED.** The implementation is pushed to GitHub, the free Render
+service is live, the public contract flow passes, and a real Gemini generation was
+verified locally. Render is intentionally running in mock mode until the previously
+used Gemini key is revoked and a newly rotated key is entered directly in Render.
 
 ## Verified release
 
-- Workspace: `C:\Users\ak200\OneDrive\Desktop\magicpin-ai-challenge`
-- Runtime: `.venv-check` Python 3.14.7; required Python 3.11.9 is unavailable.
-- Provider: configured `mock`; Gemini key is not configured, so no live Gemini call was
-  attempted and no mock response is represented as Gemini output.
-- Git: local implementation commit `0aed1660c69432c774cfd6e2f5649ef2a4e2cd46`; no
-  remote configured and nothing pushed.
-- Canonical artifact: root `submission.jsonl`, exactly 30 records, validated against the
-  official expanded test pairs.
-- Dataset: 5 categories, 50 merchants, 200 customers, 100 triggers, 30 pairs; unique
-  identifiers and ownership relationships validated with no anomalies.
+- Workspace: `C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge`
+- GitHub: `https://github.com/Akhilesh6007/magicpin-ai-challenge`
+- Deployment source commit: `1310c1c825a23bdab76c78ae636448a0944ce609`
+- Runtime image: `python:3.11-slim` in `Dockerfile`; local `.venv-check` is Python
+  3.14.7 because the requested 3.11.9 interpreter is not installed.
+- Dataset: 5 categories, 50 merchants, 200 customers, 100 triggers and 30 canonical
+  pairs; identifiers, references, ownership and required values validated with no
+  anomalies.
+- Canonical artifact: root `submission.jsonl`, exactly 30 unique official records.
+- Organizer integrity: all 16 restored organizer files remain byte-for-byte unchanged.
+
+## Provider evidence
+
+- A real Gemini call succeeded locally using model `gemini-3.5-flash-lite`; the model
+  advertised `generateContent`, returned structured JSON, and completed in about
+  826.6 ms. `ComposerService.compose_with_provider` also produced a grounded
+  synthetic response in about 803.2 ms.
+- The local key was accidentally exposed during deployment preparation and must be
+  revoked/rotated. It was not transmitted to Render. Do not reuse it.
+- The public Render service has `LLM_PROVIDER=mock` and no API key. Public metadata
+  therefore reports the configured Gemini model but no live-provider claim is made.
+
+## Public deployment
+
+- Service: `magicpin-vera-ai` (Render free plan, Oregon, one instance)
+- URL: `https://magicpin-vera-ai-agy7.onrender.com`
+- Deployment: **live** (`dep-dcgibaon74is73et5hc0`), auto-deploy enabled from `main`.
+- Public checks on 2026-12-15: `/v1/healthz` 200 (`1125 ms`, ready false until
+  context is loaded), `/v1/metadata` 200 (`390 ms`), three `/v1/context` pushes
+  accepted, `/v1/tick` produced one grounded action (`415 ms`), `/v1/reply` returned
+  the safe END action, and a duplicate tick returned zero actions. Health then showed
+  one category, one merchant and one trigger loaded.
+- Render free storage is ephemeral; SQLite state is suitable for a single-instance
+  judging session but is not durable across replacement/restart.
 
 ## Test evidence
 
-- Pytest: **25 passed**, with two upstream deprecation warnings.
-- Ruff: passed.
-- Python compilation: passed.
-- `pip check`: passed.
-- Secret-pattern scan: no credential hits.
-- Existing dependency audit manifest: zero reported vulnerabilities. A fresh network
-  audit was blocked by the sandbox's outbound-network policy.
-- Contract harness: all five mandatory endpoints, all four context scopes, versioning,
-  payload limit, expiry, consent, suppression, duplicate replies, ownership and action
-  limits passed.
-- Replay scenarios: canned auto-replies returned SEND → WAIT → END; explicit acceptance
-  advanced to an action tool; hostile followed by GST returned END → END.
-- Local `TestClient` smoke latency was within the challenge timeout; no hosted latency
-  measurement exists because no public service was deployed.
+- Pytest: **25 passed**, two upstream deprecation warnings.
+- Ruff, Python compilation, `pip check`, secret-pattern scan and organizer hash
+  verification: passed.
+- Dependency audit manifest: zero reported vulnerabilities; fresh network audit was
+  unavailable in the sandbox.
+- Official submission validation: 30/30 canonical records valid and unique.
+- Official judge simulator: not run; no simulator credentials or score were provided.
 
-## Deployment status
+## Remaining blockers and handoff
 
-`Dockerfile` uses Python 3.11, initializes SQLite automatically, honors `$PORT`, and
-starts `uvicorn bot:app --host 0.0.0.0 --port $PORT`. Render credentials are visible to
-the connected account, but there is no connected Git repository and no Vera service.
-No external resource was created because publication requires a repository and explicit
-deployment authorization.
+1. Revoke the exposed Gemini key in Google AI Studio.
+2. In Render, set `LLM_PROVIDER=gemini` and `LLM_API_KEY` to the newly rotated key,
+   then redeploy. Never commit or paste the key into chat.
+3. Run the official simulator against the public URL and record its score.
 
-## Manual completion steps
-
-1. Provide or connect the private GitHub repository and push the local release commit
-   shown by `git rev-parse HEAD`.
-2. In Render, create a Docker web service from that repository using `render.yaml`.
-3. Set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, and the approved `LLM_MODEL` only in the
-   hosting provider's secret environment settings.
-4. Verify `/v1/healthz`, `/v1/metadata`, `/v1/context`, `/v1/tick` and `/v1/reply` over
-   the assigned HTTPS URL, then run the official simulator with authorized judge
-   credentials.
-
-No public URL or simulator score is reported because neither was actually produced.
+The repository, container configuration and public preview are ready for combined
+Phases 2–4 after the secret rotation gate is closed.
