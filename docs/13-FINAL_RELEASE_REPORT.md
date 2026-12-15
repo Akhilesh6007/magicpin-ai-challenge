@@ -34,7 +34,7 @@ no credential.
 ## Production and public verification
 
 - Vercel project: existing `ak6007/magicpin-ai-challenge`; no duplicate project was
-  created. Production gateway: `https://magicpin-ai-challenge-henna.vercel.app`.
+  created. Production gateway: `https://magicpin-ai-task.vercel.app`.
 - Frontend source: `frontend/` React 18 + Vite + TypeScript + Tailwind CSS + Lucide;
   pages include Overview, Merchants, Customers, AI Playground and Conversation
   Simulator. `npm run lint` and `npm run build` both pass.

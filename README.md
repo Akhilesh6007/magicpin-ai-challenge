@@ -42,8 +42,8 @@ runtime databases or evaluation logs.
 ## Live release
 
 The public gateway is deployed through the existing Vercel project at
-`https://magicpin-ai-challenge-henna.vercel.app`, with Swagger UI at
-`https://magicpin-ai-challenge-henna.vercel.app/docs`. Vercel performs external
+`https://magicpin-ai-task.vercel.app`, with Swagger UI at
+`https://magicpin-ai-task.vercel.app/docs`. Vercel performs external
 rewrites only; the FastAPI backend and SQLite state remain on Render at
 `https://magicpin-vera-ai-agy7.onrender.com`. The free Render service uses ephemeral
 SQLite storage and is currently configured with `LLM_PROVIDER=mock`.
