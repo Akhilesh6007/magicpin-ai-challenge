@@ -41,10 +41,12 @@ runtime databases or evaluation logs.
 
 ## Live release
 
-The current public preview is deployed at
-`https://magicpin-vera-ai-agy7.onrender.com` with Swagger UI at
-`https://magicpin-vera-ai-agy7.onrender.com/docs`. The free Render service uses
-ephemeral SQLite storage and is currently configured with `LLM_PROVIDER=mock`.
+The public gateway is deployed through the existing Vercel project at
+`https://magicpin-ai-challenge-henna.vercel.app`, with Swagger UI at
+`https://magicpin-ai-challenge-henna.vercel.app/docs`. Vercel performs external
+rewrites only; the FastAPI backend and SQLite state remain on Render at
+`https://magicpin-vera-ai-agy7.onrender.com`. The free Render service uses ephemeral
+SQLite storage and is currently configured with `LLM_PROVIDER=mock`.
 Switching to Gemini requires entering a newly rotated `LLM_API_KEY` directly in
 Render; never commit or paste credentials into the repository or chat.
 

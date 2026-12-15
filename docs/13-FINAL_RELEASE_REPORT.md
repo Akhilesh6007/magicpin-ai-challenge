@@ -33,17 +33,25 @@ no credential.
 
 ## Production and public verification
 
+- Vercel project: existing `ak6007/magicpin-ai-challenge`; no duplicate project was
+  created. Production gateway: `https://magicpin-ai-challenge-henna.vercel.app`.
+- Vercel is a static rewrite gateway only. `vercel.json` forwards all paths to Render,
+  and `no-store` headers cover `/v1/*`, `/docs`, and `/openapi.json`. No SQLite or
+  FastAPI runtime is deployed on Vercel. Vercel Authentication was disabled for this
+  project so the production alias is publicly reachable.
 - Render service `magicpin-vera-ai` is live at
   `https://magicpin-vera-ai-agy7.onrender.com` (free plan, one Oregon instance).
-- Health and metadata returned HTTP 200. Latest health probe: `873 ms`, status `ok`,
-  phase 7. Metadata reports model `gemini-3.5-flash-lite`, but the service is still
-  configured with `LLM_PROVIDER=mock` and no API key.
+- Through the Vercel domain, `/docs`, `/openapi.json`, `/v1/healthz` and
+  `/v1/metadata` returned HTTP 200 with `Cache-Control: no-store`. Latest Vercel
+  health probe: `669 ms`, status `ok`, phase 7. Metadata reports model
+  `gemini-3.5-flash-lite`, but the service is still configured with
+  `LLM_PROVIDER=mock` and no API key.
 - Isolated public regression used unique synthetic IDs and completed within 30 seconds:
-  - context create/update: 200; stale version: **409**;
+  - through Vercel, context create/update: 200; stale version: **409**;
   - merchant update was reflected in the composed body;
   - consent disabled: zero actions; consent enabled: one customer action;
-  - tick composition: 200; duplicate tick: zero actions;
-  - reply: valid `SEND`; duplicate reply: safe `END`;
+  - tick composition: 200 (`548 ms`); duplicate tick: zero actions (`344 ms`);
+  - reply: valid `END` (`490 ms`); duplicate reply behavior was previously verified;
   - explicit opt-out: `END`; subsequent recipient outreach: zero actions.
 - Render deployment logs were queried; the log service returned `503 log retrieval is
   currently unavailable`, so no credential-bearing logs were accessed.
