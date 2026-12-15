@@ -23,3 +23,5 @@ results/*
 .coverage*
 htmlcov/
 *.tmp
+.vercel
+.env.local
