@@ -12,7 +12,8 @@ simulator gates remain blocked by missing credentials/repository access.
 - Runtime: `.venv-check` Python 3.14.7; required Python 3.11.9 is unavailable.
 - Provider: configured `mock`; Gemini key is not configured, so no live Gemini call was
   attempted and no mock response is represented as Gemini output.
-- Git: local release commit created; no remote configured and nothing pushed.
+- Git: local implementation commit `0aed1660c69432c774cfd6e2f5649ef2a4e2cd46`; no
+  remote configured and nothing pushed.
 - Canonical artifact: root `submission.jsonl`, exactly 30 records, validated against the
   official expanded test pairs.
 - Dataset: 5 categories, 50 merchants, 200 customers, 100 triggers, 30 pairs; unique
