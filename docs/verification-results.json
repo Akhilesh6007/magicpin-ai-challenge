@@ -1,0 +1,46 @@
+{
+  "pytest": {
+    "exit_code": 0,
+    "output": ".........................                                                [100%]\n============================== warnings summary ===============================\n.venv-check\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\.venv-check\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\ntests/unit/test_genai_foundation.py::test_gemini_timeout_is_bounded_and_typed\n  C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\.venv-check\\Lib\\site-packages\\google\\genai\\types.py:42: DeprecationWarning: '_UnionGenericAlias' is deprecated and slated for removal in Python 3.17\n    VersionedUnionType = Union[builtin_types.UnionType, _UnionGenericAlias]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n25 passed, 2 warnings in 2.74s\n"
+  },
+  "ruff": {
+    "exit_code": 0,
+    "output": "All checks passed!\n"
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "output": "No broken requirements found.\n"
+  },
+  "installed_versions": {
+    "exit_code": 0,
+    "output": "annotated-doc==0.0.7\nannotated-types==0.8.0\nanyio==4.16.0\nboolean.py==5.0\nCacheControl==0.15.0\ncertifi==2026.11.20\ncffi==2.1.1\ncharset-normalizer==3.5.3\nclick==8.5.1\ncolorama==0.4.6\ncryptography==51.0.1\ncyclonedx-python-lib==11.14.0\ndefusedxml==0.7.1\ndistro==1.9.0\nfastapi==0.168.1\nfilelock==4.6.1\ngoogle-auth==2.63.6\ngoogle-genai==1.75.0\nh11==0.16.0\nhttpcore==1.0.9\nhttpx==0.29.0\nidna==3.22\niniconfig==2.3.1\nlicense-expression==30.4.4\nmarkdown-it-py==4.3.0\nmdurl==0.1.2\nmsgpack==1.2.4\nopentelemetry-api==1.46.1\npackageurl-python==0.17.6\npackaging==26.4\npip-requirements-parser==32.0.1\npip_api==0.0.35\npip_audit==2.10.1\nplatformdirs==4.15.1\npluggy==1.7.0\npy-serializable==2.2.0\npyasn1==0.6.5\npyasn1_modules==0.4.2\npycparser==3.12\npydantic==2.14.4\npydantic-settings==2.16.4\npydantic_core==2.50.5\nPygments==2.21.0\npyparsing==3.3.3\npytest==9.2.0\npytest-asyncio==1.5.0\npython-dotenv==1.2.4\nrequests==2.34.2\nrich==15.0.0\nruff==0.17.7\nsniffio==1.3.1\nsortedcontainers==2.4.0\nstarlette==1.10.0\ntenacity==9.1.4\ntomli==2.5.0\ntomli_w==1.2.0\ntyping-inspection==0.4.5\ntyping_extensions==4.16.0\nurllib3==2.8.0\nuvicorn==0.57.0\nwebsockets==16.1.1\n"
+  },
+  "git_status": {
+    "exit_code": 0,
+    "output": " M app/api/v1/reply.py\n M docs/DEVELOPMENT_STATUS.md\n M docs/verification-results.json\n?? docs/13-FINAL_RELEASE_REPORT.md\n"
+  },
+  "git_diff": {
+    "exit_code": 0,
+    "output": "warning: in the working copy of 'app/api/v1/reply.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/DEVELOPMENT_STATUS.md', LF will be replaced by CRLF the next time Git touches it\n"
+  },
+  "organizer_sources": {
+    "challenge-brief.md": "2755d8248b7b4fa830a62c5b47822baa914609fc9031c1a04c022dc77faa11e4",
+    "challenge-testing-brief.md": "5b1ff83668c71193f5a8cbb98016fb366618053345724f6507c9a9d788000e0b",
+    "engagement-design.md": "920d82122b4e7156abebbb1e1354005b33e2250852b93f739170d9d81a9c876d",
+    "engagement-research.md": "d0484e524bd8ef32dd69ada0be0c88ed13ba6c2d87dee3bc7322cbfe8b26c54b",
+    "judge_simulator.py": "1f315329f9d845b364e2daa919c3b2b7049f8a8e864315a822daefb0f772b868",
+    "dataset/generate_dataset.py": "828c9e0ad16d1b2c673355d662ffdc1423f9f0f3bb045b5cc3e6b5b4e969883b",
+    "dataset/merchants_seed.json": "1af93506d5060e8a22f5a6261eff1efaae2f056c59d778132e0cc69f837c79af",
+    "dataset/customers_seed.json": "aafdc7723d6e82cf5eee3d5f136051efbc8c54408d278bc6e28d6157912ef12e",
+    "dataset/triggers_seed.json": "ef8128ba29335d6ef97170855c231c8979a184d796e83e821472867878d2be85",
+    "examples/api-call-examples.md": "c8153dd0ee7183b82d77cda0e0d6551032b6878c0b9743ec8856abb367b70cb9",
+    "examples/case-studies.md": "f6ade28a85dd638457d2d95e64fd491879a66f2be7b747d637f74eddc8aef5de",
+    "dataset/categories/dentists.json": "0c99d768896642e90ec8f2efbbd521dd311df65fc657713efb6961ea2200ff47",
+    "dataset/categories/gyms.json": "b0feccdb9f1a970d3fdcad1edd1d1adf425226b51e523e07de95e19a562c12b4",
+    "dataset/categories/pharmacies.json": "8d0bd575e41f5dbb3c6346e3af25016ba50495b210b0120d36a9f5798bb6cb2f",
+    "dataset/categories/restaurants.json": "875e3216046a36aafbdc5c9dcd0020132eb3f3e117122abef2e4981b09b4e563",
+    "dataset/categories/salons.json": "9be652bc194e8b5ba99fefd60ba24483c9053ad77d0e3b8cd77df2091a8f358c"
+  },
+  "syntax_errors": [],
+  "secret_pattern_hits": []
+}

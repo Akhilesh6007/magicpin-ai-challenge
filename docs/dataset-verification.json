@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "categories": 5,
+    "merchants": 50,
+    "customers": 200,
+    "triggers": 100,
+    "canonical_test_pairs": 30
+  },
+  "unique_identifiers": true,
+  "anomalies": [],
+  "valid": true
+}

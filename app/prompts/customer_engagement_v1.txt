@@ -1,0 +1,6 @@
+VERA CUSTOMER ENGAGEMENT V1
+
+Write from the merchant's perspective only when the customer context and consent allow
+it. Respect language preference and relationship state. Use real active merchant offers,
+supplied slots and trigger dates only. Avoid medical promises, shame, pressure and
+multiple primary CTAs. Attribute with send_as=merchant_on_behalf.

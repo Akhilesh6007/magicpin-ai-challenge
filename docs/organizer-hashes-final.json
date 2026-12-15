@@ -1,0 +1,82 @@
+﻿[
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "2755D8248B7B4FA830A62C5B47822BAA914609FC9031C1A04C022DC77FAA11E4",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\challenge-brief.md"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "5B1FF83668C71193F5A8CBB98016FB366618053345724F6507C9A9D788000E0B",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\challenge-testing-brief.md"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "920D82122B4E7156ABEBBB1E1354005B33E2250852B93F739170D9D81A9C876D",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\engagement-design.md"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "D0484E524BD8EF32DD69ADA0BE0C88ED13BA6C2D87DEE3BC7322CBFE8B26C54B",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\engagement-research.md"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "1F315329F9D845B364E2DAA919C3B2B7049F8A8E864315A822DAEFB0F772B868",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\judge_simulator.py"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "828C9E0AD16D1B2C673355D662FFDC1423F9F0F3BB045B5CC3E6B5B4E969883B",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\dataset\\generate_dataset.py"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "1AF93506D5060E8A22F5A6261EFF1EFAAE2F056C59D778132E0CC69F837C79AF",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\dataset\\merchants_seed.json"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "AAFDC7723D6E82CF5EEE3D5F136051EFBC8C54408D278BC6E28D6157912EF12E",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\dataset\\customers_seed.json"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "EF8128BA29335D6EF97170855C231C8979A184D796E83E821472867878D2BE85",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\dataset\\triggers_seed.json"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "0C99D768896642E90EC8F2EFBBD521DD311DF65FC657713EFB6961EA2200FF47",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\dataset\\categories\\dentists.json"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "B0FECCDB9F1A970D3FDCAD1EDD1D1ADF425226B51E523E07DE95E19A562C12B4",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\dataset\\categories\\gyms.json"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "8D0BD575E41F5DBB3C6346E3AF25016BA50495B210B0120D36A9F5798BB6CB2F",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\dataset\\categories\\pharmacies.json"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "875E3216046A36AAFBDC5C9DCD0020132EB3F3E117122ABEF2E4981B09B4E563",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\dataset\\categories\\restaurants.json"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "9BE652BC194E8B5BA99FEFD60BA24483C9053AD77D0E3B8CD77DF2091A8F358C",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\dataset\\categories\\salons.json"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "C8153DD0EE7183B82D77CDA0E0D6551032B6878C0B9743EC8856ABB367B70CB9",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\examples\\api-call-examples.md"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "F6ADE28A85DD638457D2D95E64FD491879A66F2BE7B747D637F74EDDC8AEF5DE",
+        "Path":  "C:\\Users\\ak200\\OneDrive\\Desktop\\magicpin-ai-challenge\\examples\\case-studies.md"
+    }
+]
