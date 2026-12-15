@@ -1,11 +1,31 @@
-# Preparation only. Do not deploy until evaluation acceptance.
+# Free-tier deployment configuration for the verified release.
 services:
   - type: web
     name: vera-merchant-assistant
     runtime: docker
+    plan: free
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /v1/healthz
     envVars:
+      - key: APP_NAME
+        value: Vera Merchant AI Assistant
       - key: APP_ENV
         value: production
       - key: LLM_PROVIDER
-        value: mock
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_TEMPERATURE
+        value: "0"
+      - key: LLM_TIMEOUT_SECONDS
+        value: "8"
+      - key: REQUEST_DEADLINE_SECONDS
+        value: "25"
+      - key: MAX_ACTIONS_PER_TICK
+        value: "20"
+      - key: DATABASE_PATH
+        value: /app/data/vera.db
